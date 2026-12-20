@@ -37,8 +37,8 @@ const DETECTION_LIMIT_ESCALATED: u32 = 1600;
 const DETECTION_LIMIT_ESCALATED: u32 = 2560;""",
         ),
         (
-            "fn pipeline_concurrency() -> usize {
-    let cores =",
+            """fn pipeline_concurrency() -> usize {
+    let cores =""",
             """fn pipeline_concurrency() -> usize {
     #[cfg(target_os = "android")]
     {
