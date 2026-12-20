@@ -15,6 +15,8 @@
 <p>
   <a href="https://github.com/princessbublgum03-alt/doccore/actions/workflows/build-all.yml"><strong>Статус сборки</strong></a>
   &nbsp;·&nbsp;
+  <a href="https://princessbublgum03-alt.github.io/doccore/"><strong>Открыть Web-приложение</strong></a>
+  &nbsp;·&nbsp;
   <a href="https://github.com/princessbublgum03-alt/doccore/actions"><strong>Артефакты сборки</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/princessbublgum03-alt/doccore">Исходный код</a>
@@ -71,6 +73,12 @@
 | **Windows x86_64** | CLI-executable | Конвертация документов и операции с PDF |
 | **Android ARM64 / ARMv7** | Нативные библиотеки (`libdoccore.so`) | Интеграция в Android-приложения |
 | **WebAssembly** | WASM-пакет и браузерный интерфейс | Локальная обработка документов в браузере |
+
+## Запустить в браузере
+
+**[Открыть doccore Web App](https://princessbublgum03-alt.github.io/doccore/)**
+
+Браузерная версия работает локально через WebAssembly. Загрузи документ, чтобы конвертировать его, извлечь таблицы, выполнить поиск, сравнить текст или использовать доступные PDF-инструменты.
 
 ## Архитектура
 
