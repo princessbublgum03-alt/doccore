@@ -1,0 +1,21 @@
+# Rust & WASM builds
+/target/
+/dist/
+/jniLibs/
+Cargo.lock
+
+# Android & signing secrets (НИКОГДА не коммитить!)
+*.apk
+*.aab
+*.keystore
+*.jks
+local.properties
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

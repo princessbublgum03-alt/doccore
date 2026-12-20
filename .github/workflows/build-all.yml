@@ -1,0 +1,72 @@
+name: Build All Platforms (Linux, Windows, Android, Web/WASM)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  desktop-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: python3 patches/apply_patches.py
+      - run: cargo test -p doccore
+      - run: cargo build --release -p doccore-cli
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doccore-linux-x64
+          path: target/release/doccore
+
+  desktop-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: python patches/apply_patches.py
+      - run: cargo build --release -p doccore-cli
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doccore-windows-x64
+          path: target/release/doccore.exe
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi
+      - uses: Swatinem/rust-cache@v2
+      - run: python3 patches/apply_patches.py
+      - run: cargo install cargo-ndk --locked
+      - env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_LATEST_HOME }}
+        run: |
+          cargo ndk -t arm64-v8a -t armeabi-v7a -o jniLibs build --release -p doccore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doccore-android-jniLibs
+          path: jniLibs/
+
+  web-wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - run: python3 patches/apply_patches.py
+      - run: cargo install wasm-pack --locked
+      - run: |
+          mkdir -p dist/wasm
+          cp web/index.html dist/index.html
+          wasm-pack build doccore-wasm --target web --release --out-dir ../dist/wasm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doccore-web-site
+          path: dist/

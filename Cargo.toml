@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = [
+    "doccore",
+    "doccore-cli",
+    "doccore-wasm",
+]
+
+# Проверено: API anydoc/src/formats/pdf.rs на 100% совместим с pdf-inspector 1.27.2.
+[patch.crates-io]
+pdf-inspector = { path = "vendor/pdf-inspector" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"

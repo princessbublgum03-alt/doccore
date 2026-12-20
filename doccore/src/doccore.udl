@@ -1,0 +1,59 @@
+namespace doccore {
+  [Throws=FfiError]
+  FfiConvertResult convert_bytes_fast(bytes data, string? format_hint);
+
+  string extract_tables_csv(string markdown, boolean with_bom);
+
+  [Throws=FfiError]
+  string extract_tables_json(string markdown);
+
+  FfiDiffReport diff_texts(string old_text, string new_text);
+
+  [Throws=FfiError]
+  u32 pdf_page_count(bytes data);
+
+  [Throws=FfiError]
+  bytes pdf_strip_metadata(bytes data);
+
+  [Throws=FfiError]
+  bytes pdf_rotate_page(bytes data, u32 page_number, i32 angle);
+
+  [Throws=FfiError]
+  bytes pdf_delete_pages(bytes data, sequence<u32> pages);
+
+  [Throws=FfiError]
+  bytes pdf_extract_pages(bytes data, sequence<u32> keep_pages);
+
+  [Throws=FfiError]
+  bytes pdf_merge(sequence<bytes> inputs);
+
+  string available_ocr_packs_json();
+};
+
+[Error]
+enum FfiError {
+  "Convert",
+  "NeedsOcr",
+  "PdfOp",
+  "Encrypted",
+  "InvalidInput",
+};
+
+dictionary FfiConvertResult {
+  string markdown;
+  boolean used_ocr;
+  sequence<u32> pages_needing_ocr;
+  u32? page_count;
+  u64? processing_time_ms;
+  boolean has_encoding_issues;
+  string? title;
+  string? author;
+  u64 tables_count;
+};
+
+dictionary FfiDiffReport {
+  u64 added_count;
+  u64 removed_count;
+  u64 unchanged_count;
+  string lines_json;
+};

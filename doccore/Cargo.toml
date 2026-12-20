@@ -1,0 +1,32 @@
+[package]
+name = "doccore"
+version = "0.8.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT"
+description = "Cross-platform offline PDF, Office, Table CSV/JSON, Diff, Search & multilingual OCR core"
+
+[lib]
+name = "doccore"
+crate-type = ["lib", "cdylib"]
+
+[dependencies]
+anydoc = { path = "../vendor/anydoc" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+log = "0.4"
+
+# Нативные платформы (Windows, Linux, Android): OCR и локальный кэш моделей.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+pdf-inspector = { path = "../vendor/pdf-inspector", default-features = false, features = ["vision", "model-cache", "ocr-oar"] }
+lopdf = { version = "0.45.0", default-features = false }
+
+# Браузер (WASM): без OCR и с wasm_js для getrandom внутри lopdf.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+pdf-inspector = { path = "../vendor/pdf-inspector", default-features = false }
+lopdf = { version = "0.45.0", default-features = false, features = ["wasm_js"] }
+
+[features]
+default = ["ocr"]
+ocr = []
