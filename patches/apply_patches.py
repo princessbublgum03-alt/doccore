@@ -31,20 +31,20 @@ def main() -> int:
     patch_file(oar, [
         (
             "const DETECTION_LIMIT_ESCALATED: u32 = 2560;",
-            '#[cfg(target_os = "android")]
+            """#[cfg(target_os = "android")]
 const DETECTION_LIMIT_ESCALATED: u32 = 1600;
 #[cfg(not(target_os = "android"))]
-const DETECTION_LIMIT_ESCALATED: u32 = 2560;',
+const DETECTION_LIMIT_ESCALATED: u32 = 2560;""",
         ),
         (
             "fn pipeline_concurrency() -> usize {
     let cores =",
-            'fn pipeline_concurrency() -> usize {
+            """fn pipeline_concurrency() -> usize {
     #[cfg(target_os = "android")]
     {
         return 1;
     }
-    let cores =',
+    let cores =""",
         ),
     ])
 
