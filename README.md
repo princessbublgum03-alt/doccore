@@ -15,6 +15,8 @@
 <p>
   <a href="https://github.com/princessbublgum03-alt/doccore/actions/workflows/build-all.yml"><strong>Build status</strong></a>
   &nbsp;·&nbsp;
+  <a href="https://princessbublgum03-alt.github.io/doccore/"><strong>Open Web App</strong></a>
+  &nbsp;·&nbsp;
   <a href="https://github.com/princessbublgum03-alt/doccore/actions"><strong>Build artifacts</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/princessbublgum03-alt/doccore">Source code</a>
@@ -71,6 +73,12 @@ Processing is designed to run locally. The WebAssembly build executes in the bro
 | **Windows x86_64** | CLI executable | Document conversion and PDF utilities |
 | **Android ARM64 / ARMv7** | Native libraries (`libdoccore.so`) | Integration into Android applications |
 | **WebAssembly** | WASM package and browser UI | Local document processing in a browser |
+
+## Try it in your browser
+
+**[Launch doccore Web App](https://princessbublgum03-alt.github.io/doccore/)**
+
+The browser version runs locally with WebAssembly. Select a document in the page to convert it, extract tables, search its text, compare text, and use the supported PDF tools.
 
 ## Architecture
 
