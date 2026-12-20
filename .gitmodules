@@ -1,0 +1,6 @@
+[submodule "vendor/anydoc"]
+	path = vendor/anydoc
+	url = https://github.com/firecrawl/anydoc.git
+[submodule "vendor/pdf-inspector"]
+	path = vendor/pdf-inspector
+	url = https://github.com/firecrawl/pdf-inspector.git

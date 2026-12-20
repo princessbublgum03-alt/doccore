@@ -4,6 +4,10 @@
 from pathlib import Path
 import sys
 
+# GitHub Windows runners default to cp1252; project diagnostics contain Russian text.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
 ROOT = Path(__file__).resolve().parent.parent
 
 def patch_file(path: Path, replacements: list[tuple[str, str]]) -> None:
