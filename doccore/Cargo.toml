@@ -19,7 +19,7 @@ log = "0.4"
 
 # Нативные платформы (Windows, Linux, Android): OCR и локальный кэш моделей.
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-pdf-inspector = { path = "../vendor/pdf-inspector", default-features = false, features = ["vision", "model-cache", "ocr-oar"] }
+pdf-inspector = { path = "../vendor/pdf-inspector", default-features = false, features = ["ocr"] }
 lopdf = { version = "0.45.0", default-features = false }
 
 # Браузер (WASM): без OCR и с wasm_js для getrandom внутри lopdf.
